@@ -652,7 +652,7 @@ html,body{overflow-x:clip}
   function extras(o){ var x=[];
     if(o.det) x.push(add(o.det,{fr:o.t+" — "+L.fr.detail+" : "+o.dfr, en:o.t+" — "+L.en.detail+": "+o.den}));
     if(HEROMAP[o.t]) x.push(add("img/"+HEROMAP[o.t]+"-l.jpg",{fr:o.t+" — "+L.fr.detail, en:o.t+" — "+L.en.detail}));
-    if(o.vis) x.push(add(o.vis,{fr:o.t+" — visualisation encadrée (cadre non inclus)", en:o.t+" — framed visualisation (frame not included)"}));
+    if(o.vis) x.push(add(o.vis, FRAMED[o.t] ? {fr:o.t+" — encadrée (cadre flottant fait main, inclus)", en:o.t+" — framed (handmade floater frame, included)"} : {fr:o.t+" — visualisation encadrée (cadre non inclus)", en:o.t+" — framed visualisation (frame not included)"}));
     if(o.film) x.push(add(o.film,{fr:o.t+" — photo argentique du lieu, Ardèche", en:o.t+" — film photo of the place, Ardèche"}));
     return x.join(","); }
   function workBlock(o, parent, isPres){
