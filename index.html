@@ -439,7 +439,7 @@ html,body{overflow-x:clip}
     <div class="info">
       <div><h3><span class="fr">Acheter</span><span class="en">How to buy</span><span class="uk">Як придбати</span></h3><p><span class="fr">Écrivez-moi avec le titre de l’œuvre. Je vous réponds avec des photos supplémentaires et les modalités de paiement et de livraison.</span><span class="en">Write to me with the title of the work. I’ll reply with extra photos and the payment and delivery details.</span><span class="uk">Напишіть мені з назвою роботи. Я надішлю додаткові фото та умови оплати й доставки.</span></p></div>
       <div><h3><span class="fr">Voir l’œuvre</span><span class="en">See it in person</span><span class="uk">Побачити наживо</span></h3><p><span class="fr">Visite possible à Bruxelles, sur rendez-vous.</span><span class="en">Viewings in Brussels by appointment.</span><span class="uk">Перегляд у Брюсселі за домовленістю.</span></p></div>
-      <div><h3><span class="fr">Livraison</span><span class="en">Delivery</span><span class="uk">Доставка</span></h3><p><span class="fr">Remise en main propre à Bruxelles ou envoi à convenir. Œuvres signées, vendues sans cadre.</span><span class="en">Hand delivery in Brussels or shipping by arrangement. Signed works, sold unframed.</span><span class="uk">Передаю особисто в Брюсселі або надсилаю за домовленістю. Роботи підписані, продаються без рами.</span></p></div>
+      <div><h3><span class="fr">Livraison</span><span class="en">Delivery</span><span class="uk">Доставка</span></h3><p><span class="fr">Remise en main propre à Bruxelles ou envoi à convenir. Œuvres signées, vendues sans cadre sauf mention « encadrée ».</span><span class="en">Hand delivery in Brussels or shipping by arrangement. Signed works, sold unframed unless marked “framed”.</span><span class="uk">Передаю особисто в Брюсселі або надсилаю за домовленістю. Роботи підписані, продаються без рами.</span></p></div>
     </div>
   </section>
   <section class="wrap pc" id="pc-sec">
@@ -614,9 +614,10 @@ html,body{overflow-x:clip}
     {img:"img/int-presence-2.jpg",fr:"Présence nº2",en:"Présence nº2"}
   ];
 
-  var PRICE={"Présence nº1":550,"Présence nº2":700,"Présence nº3":400,"Présence nº4":500,"Présence nº5":500,"Koï":700,"Pool":350,"Sans titre II":180,"Sans titre III":800,"Night in Burgas":540,"Les Récollets":450,"Glass":180,"Pomegranates and a lemon":150,"Flower and metal":120};
+  var PRICE={"Présence nº1":800,"Présence nº2":700,"Présence nº3":400,"Présence nº4":500,"Présence nº5":500,"Koï":700,"Pool":350,"Sans titre II":180,"Sans titre III":800,"Night in Burgas":540,"Les Récollets":450,"Glass":180,"Pomegranates and a lemon":150,"Flower and metal":120};
   var SOLD={"Koï":1};
-  function pr(t){ return PRICE[t] ? PRICE[t].toLocaleString("fr-BE")+" €" : ""; }
+  var FRAMED={"Présence nº1":1};
+  function pr(t){ return PRICE[t] ? PRICE[t].toLocaleString("fr-BE")+" €"+(FRAMED[t]?" · "+bi("encadrée","framed"):"") : ""; }
   function av(t){ return SOLD[t] ? '<span class="avail sold">'+bi("Vendue","Sold")+'</span>' : null; }
   var lang = "fr";
   try{ var s = localStorage.getItem("kr-lang"); if(s==="en"||s==="fr") lang = s; }catch(e){}
