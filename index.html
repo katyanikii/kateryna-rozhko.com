@@ -616,7 +616,7 @@ html,body{overflow-x:clip}
   ];
 
   var PRICE={"Présence nº1":800,"Présence nº2":700,"Présence nº3":400,"Présence nº4":500,"Présence nº5":500,"Koï":700,"Pool":350,"Sans titre II":180,"Sans titre III":800,"Night in Burgas":540,"Les Récollets":450,"Glass":180,"Pomegranates and a lemon":150,"Flower and metal":120};
-  var SOLD={"Koï":1};
+  var SOLD={"Koï":1,"Présence nº1":1};
   var FRAMED={"Présence nº1":1};
   function pr(t){ return PRICE[t] ? PRICE[t].toLocaleString("fr-BE")+" €"+(FRAMED[t]?" · "+bi("encadrée","framed"):"") : ""; }
   function av(t){ return SOLD[t] ? '<span class="avail sold">'+bi("Vendue","Sold")+'</span>' : null; }
